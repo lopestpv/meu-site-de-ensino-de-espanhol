@@ -1,0 +1,145 @@
+:root {
+    --bg-color: #0aa04b;
+    --text-color: #1a1a1a;
+    --hero-bg: #d0f3c0;
+    --card-bg: #d0f3c0;
+    --footer-bg: #003324;
+    --copyright-bg: #002018;
+}
+
+/* Corpo do site */
+body {
+    background: var(--bg-color);
+    color: var(--text-color);
+    font-family: Arial, sans-serif;
+}
+
+/* Hero */
+.hero {
+    background: var(--hero-bg);
+    text-align: center;
+    padding: 60px 20px;
+}
+.hero h1 {
+    font-size: 40px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+.hero h2 {
+    font-size: 20px;
+    font-weight: 400;
+}
+
+/* Cards */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 40px;
+    padding: 60px 80px;
+}
+.card {
+    background: var(--card-bg);
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center;
+}
+.card img {
+    width: 40px;
+    margin-bottom: 10px;
+}
+.card h3 {
+    margin: 10px 0;
+    font-size: 20px;
+}
+.card p {
+    color: #555;
+    font-size: 15px;
+    line-height: 1.4;
+}
+
+/* Link "Ler mais" - funcionalidade completa */
+.card .read-more:link,
+.card .read-more:visited {
+    color: #3EB489 !important;          /* Verde menta */
+    text-decoration: none !important;   /* Sem sublinhado */
+    font-weight: bold;
+    transition: color 0.3s;
+    cursor: pointer;
+}
+
+.card .read-more:hover,
+.card .read-more:active {
+    color: #2C8C6A !important;          /* Verde mais escuro ao passar ou clicar */
+    text-decoration: none !important;
+}
+/* Seleciona as imagens dentro dos cards */
+.card img {
+    width: 40px;
+    margin-bottom: 10px;
+    transition: transform 0.3s ease; /* animação suave */
+}
+
+/* Quando passar o mouse no card, o ícone anima */
+.card:hover img {
+    transform: scale(1.2) rotate(15deg); /* aumenta e gira levemente */
+}
+
+
+/* Footer */
+.footer {
+    background: var(--footer-bg);
+    color: white;
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    text-align: center;
+    padding: 40px 80px;
+    gap: 20px;
+    
+}
+.footer h4 {
+    margin-bottom: 10px;
+    font-size: 18px;
+}
+.footer p {
+    margin: 4px 0;
+    color: #ccc;
+    cursor: pointer;
+}
+.copyright {
+    background: var(--copyright-bg);
+    color: #777;
+    text-align: center;
+    padding: 10px;
+    font-size: 14px;
+}
+
+/* Responsividade */
+@media (max-width: 900px) {
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+        padding: 40px 20px;
+    }
+    .footer {
+        grid-template-columns: repeat(2, 1fr);
+        padding: 40px 20px;
+    }
+}
+
+@media (max-width: 600px) {
+    .cards {
+        grid-template-columns: 1fr;
+        padding: 30px 20px;
+    }
+    .footer {
+        grid-template-columns: 1fr;
+        padding: 30px 20px;
+    }
+    .hero h1 {
+        font-size: 28px;
+    }
+    .hero input {
+        width: 100%;
+        max-width: 300px;
+    }
+    
+}
